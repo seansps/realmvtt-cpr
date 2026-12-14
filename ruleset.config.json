@@ -2985,7 +2985,7 @@
         "xpMethod": "award_equally",
         "currencyFields": [
           {
-            "field": "eb",
+            "field": "cash",
             "label": "eb"
           }
         ]
