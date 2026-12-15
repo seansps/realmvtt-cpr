@@ -1,127 +1,145 @@
 <script>
+  function hasSkillGroups(source) {
+    const skillGroups1 = source?.data?.skillGroups1 || [];
+    const skillGroups2 = source?.data?.skillGroups2 || [];
+    return skillGroups1.length > 0 || skillGroups2.length > 0;
+  }
+
   function onLoad() {
     // If we don't have skills added yet, we need to add the default skill groups and skills
-    const skillGroups1 = record?.data?.skillGroups1 || [];
-    const skillGroups2 = record?.data?.skillGroups2 || [];
-    if (skillGroups1.length === 0 && skillGroups2.length === 0) {
-      const allSkills = getAllSkills();
-
-      // Build the complete skill structure upfront
-      const valuesToSet = {};
-
-      // Group skills by their groupField
-      const skillGroups1Data = [];
-      const skillGroups2Data = [];
-
-      allSkills.forEach((skillGroup) => {
-        const groupData = {
-          _id: generateUuid(),
-          name: skillGroup.groupName,
-          unidentifiedName: skillGroup.groupName,
-          recordType: "records",
-          identified: true,
-          data: {
-            skills: skillGroup.skills.map((skill) => {
-              let statToCheck = skill.stat;
-              if (statToCheck === "emp") {
-                statToCheck = "curEmp";
-              } else if (statToCheck === "luck") {
-                statToCheck = "curLuck";
-              }
-              const statValue = record.data?.[statToCheck] || 0;
-
-              return {
-                _id: generateUuid(),
-                name: skill.name,
-                unidentifiedName: skill.name,
-                recordType: "skill",
-                identified: true,
-                icon: "IconTools",
-                data: {
-                  stat: skill.stat,
-                  isDefault: skill.isDefault,
-                  isTimesTwo: skill.isTimesTwo,
-                  hasSubskills: skill.hasSubskills,
-                  lvl: !skill.hasSubskills
-                    ? skill.isDefault
-                      ? 2
-                      : 0
-                    : undefined,
-                  base: !skill.hasSubskills
-                    ? skill.isDefault
-                      ? 2 + statValue
-                      : statValue
-                    : undefined,
-                  subSkills: skill.hasSubskills
-                    ? skill.subSkills.map((subSkill) => {
-                        return {
-                          _id: generateUuid(),
-                          name: subSkill.name,
-                          unidentifiedName: subSkill.name,
-                          data: {
-                            stat: skill.stat,
-                            isDefault: subSkill.isDefault,
-                            isTimesTwo: skill.isTimesTwo,
-                            lvl: subSkill.isDefault ? 2 : 0,
-                            base: subSkill.isDefault
-                              ? 2 + statValue
-                              : statValue,
-                            hasSubskills: false,
-                          },
-                          fields: {
-                            name: {
-                              hidden: !subSkill.isDefault,
-                            },
-                            namefield: {
-                              hidden: subSkill.isDefault,
-                            },
-                          },
-                        };
-                      })
-                    : [],
-                },
-                fields: {
-                  name: {
-                    hidden: !skill.isDefault,
-                  },
-                  stat: {
-                    hidden: skill.hasSubskills,
-                  },
-                  base: {
-                    hidden: skill.hasSubskills,
-                  },
-                  lvl: {
-                    hidden: skill.hasSubskills,
-                  },
-                  rollSkill: {
-                    hidden: skill.hasSubskills,
-                  },
-                  namefield: {
-                    hidden: skill.isDefault,
-                  },
-                  subSkills: {
-                    hidden: !skill.hasSubskills,
-                  },
-                },
-              };
-            }),
-          },
-        };
-
-        // Add to the appropriate group array
-        if (skillGroup.groupField === "skillGroups1") {
-          skillGroups1Data.push(groupData);
-        } else if (skillGroup.groupField === "skillGroups2") {
-          skillGroups2Data.push(groupData);
-        }
-      });
-
-      // Set both skill groups at once
-      valuesToSet["data.skillGroups1"] = skillGroups1Data;
-      valuesToSet["data.skillGroups2"] = skillGroups2Data;
-
-      api.setValues(valuesToSet);
+    if (hasSkillGroups(record) || !record?._id) {
+      return;
     }
+
+    // The record the sheet was handed can be an incomplete client copy.
+    // Seeding from it would overwrite the character's real skills with
+    // defaults, so only seed when the server copy has no skills either.
+    api.getRecord("characters", record._id, (serverRecord) => {
+      if (!serverRecord || hasSkillGroups(serverRecord)) {
+        return;
+      }
+      seedDefaultSkills(serverRecord);
+    });
+  }
+
+  function seedDefaultSkills(source) {
+    const allSkills = getAllSkills();
+
+    // Build the complete skill structure upfront
+    const valuesToSet = {};
+
+    // Group skills by their groupField
+    const skillGroups1Data = [];
+    const skillGroups2Data = [];
+
+    allSkills.forEach((skillGroup) => {
+      const groupData = {
+        _id: generateUuid(),
+        name: skillGroup.groupName,
+        unidentifiedName: skillGroup.groupName,
+        recordType: "records",
+        identified: true,
+        data: {
+          skills: skillGroup.skills.map((skill) => {
+            let statToCheck = skill.stat;
+            if (statToCheck === "emp") {
+              statToCheck = "curEmp";
+            } else if (statToCheck === "luck") {
+              statToCheck = "curLuck";
+            }
+            const statValue = source.data?.[statToCheck] || 0;
+
+            return {
+              _id: generateUuid(),
+              name: skill.name,
+              unidentifiedName: skill.name,
+              recordType: "skill",
+              identified: true,
+              icon: "IconTools",
+              data: {
+                stat: skill.stat,
+                isDefault: skill.isDefault,
+                isTimesTwo: skill.isTimesTwo,
+                hasSubskills: skill.hasSubskills,
+                lvl: !skill.hasSubskills
+                  ? skill.isDefault
+                    ? 2
+                    : 0
+                  : undefined,
+                base: !skill.hasSubskills
+                  ? skill.isDefault
+                    ? 2 + statValue
+                    : statValue
+                  : undefined,
+                subSkills: skill.hasSubskills
+                  ? skill.subSkills.map((subSkill) => {
+                      return {
+                        _id: generateUuid(),
+                        name: subSkill.name,
+                        unidentifiedName: subSkill.name,
+                        data: {
+                          stat: skill.stat,
+                          isDefault: subSkill.isDefault,
+                          isTimesTwo: skill.isTimesTwo,
+                          lvl: subSkill.isDefault ? 2 : 0,
+                          base: subSkill.isDefault
+                            ? 2 + statValue
+                            : statValue,
+                          hasSubskills: false,
+                        },
+                        fields: {
+                          name: {
+                            hidden: !subSkill.isDefault,
+                          },
+                          namefield: {
+                            hidden: subSkill.isDefault,
+                          },
+                        },
+                      };
+                    })
+                  : [],
+              },
+              fields: {
+                name: {
+                  hidden: !skill.isDefault,
+                },
+                stat: {
+                  hidden: skill.hasSubskills,
+                },
+                base: {
+                  hidden: skill.hasSubskills,
+                },
+                lvl: {
+                  hidden: skill.hasSubskills,
+                },
+                rollSkill: {
+                  hidden: skill.hasSubskills,
+                },
+                namefield: {
+                  hidden: skill.isDefault,
+                },
+                subSkills: {
+                  hidden: !skill.hasSubskills,
+                },
+              },
+            };
+          }),
+        },
+      };
+
+      // Add to the appropriate group array
+      if (skillGroup.groupField === "skillGroups1") {
+        skillGroups1Data.push(groupData);
+      } else if (skillGroup.groupField === "skillGroups2") {
+        skillGroups2Data.push(groupData);
+      }
+    });
+
+    // Set both skill groups at once
+    valuesToSet["data.skillGroups1"] = skillGroups1Data;
+    valuesToSet["data.skillGroups2"] = skillGroups2Data;
+
+    api.setValues(valuesToSet);
   }
 
   function onDrop(type, recordLink) {
