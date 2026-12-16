@@ -418,9 +418,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "New Ability",
-      "allowedListTypes": [
-        "abilities"
-      ],
+      "allowedListTypes": ["abilities"],
       "newItemName": "New Ability",
       "newItemUnidentifiedName": "Ability",
       "stackDuplicates": false,
@@ -490,9 +488,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Addiction",
-      "allowedListTypes": [
-        "conditions"
-      ],
+      "allowedListTypes": ["conditions"],
       "newItemName": "New Addiction",
       "newItemUnidentifiedName": "New Addiction",
       "stackDuplicates": false,
@@ -521,9 +517,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -571,9 +565,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Attachment",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "New Attachment",
       "newItemUnidentifiedName": "Attachment",
       "stackDuplicates": false,
@@ -607,9 +599,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -780,9 +770,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": true,
@@ -820,9 +808,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Injury",
-      "allowedListTypes": [
-        "conditions"
-      ],
+      "allowedListTypes": ["conditions"],
       "newItemName": "New Injury",
       "newItemUnidentifiedName": "New Injury",
       "stackDuplicates": false,
@@ -851,10 +837,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items",
-        "npcs"
-      ],
+      "allowedListTypes": ["items", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -883,9 +866,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -927,10 +908,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items",
-        "npcs"
-      ],
+      "allowedListTypes": ["items", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -964,9 +942,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": true,
@@ -1014,9 +990,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1068,10 +1042,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items",
-        "npcs"
-      ],
+      "allowedListTypes": ["items", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1109,10 +1080,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items",
-        "npcs"
-      ],
+      "allowedListTypes": ["items", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1184,9 +1152,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "No Team Members",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "New Team Member",
       "newItemUnidentifiedName": "Team Member",
       "stackDuplicates": false,
@@ -1215,9 +1181,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1251,9 +1215,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Item",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "New Item",
       "newItemUnidentifiedName": "Unidentified Item",
       "stackDuplicates": true,
@@ -1338,9 +1300,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Item",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "New Item",
       "newItemUnidentifiedName": "New Item",
       "stackDuplicates": true,
@@ -1378,9 +1338,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1409,9 +1367,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1440,9 +1396,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1471,9 +1425,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1507,9 +1459,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "npcs"
-      ],
+      "allowedListTypes": ["npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1538,10 +1488,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "vehicles",
-        "npcs"
-      ],
+      "allowedListTypes": ["vehicles", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1789,10 +1736,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "vehicles",
-        "npcs"
-      ],
+      "allowedListTypes": ["vehicles", "npcs"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1822,9 +1766,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "conditions"
-      ],
+      "allowedListTypes": ["conditions"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -1858,9 +1800,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Item",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "New Item",
       "newItemUnidentifiedName": "Unidentified Item",
       "stackDuplicates": true,
@@ -1898,9 +1838,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Skill",
-      "allowedListTypes": [
-        "skill"
-      ],
+      "allowedListTypes": ["skill"],
       "newItemName": "New Skill",
       "newItemUnidentifiedName": "Skill",
       "stackDuplicates": false,
@@ -1969,9 +1907,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "roles"
-      ],
+      "allowedListTypes": ["roles"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -2005,9 +1941,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "",
-      "allowedListTypes": [
-        "roles"
-      ],
+      "allowedListTypes": ["roles"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": false,
@@ -2077,9 +2011,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Skill",
-      "allowedListTypes": [
-        "skill"
-      ],
+      "allowedListTypes": ["skill"],
       "newItemName": "New Skill",
       "newItemUnidentifiedName": "New Skill",
       "stackDuplicates": false,
@@ -2148,9 +2080,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "Add Skill",
-      "allowedListTypes": [
-        "skill"
-      ],
+      "allowedListTypes": ["skill"],
       "newItemName": "New Skill",
       "newItemUnidentifiedName": "New Skill",
       "stackDuplicates": false,
@@ -2185,9 +2115,7 @@
       "showAddButton": false,
       "showDeleteButton": false,
       "addButtonText": "",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": true,
@@ -2225,9 +2153,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Subskill",
-      "allowedListTypes": [
-        "skill"
-      ],
+      "allowedListTypes": ["skill"],
       "newItemName": "New Skill",
       "newItemUnidentifiedName": "New Skill",
       "stackDuplicates": false,
@@ -2257,9 +2183,7 @@
       "showAddButton": true,
       "showDeleteButton": true,
       "addButtonText": "Add Subskill",
-      "allowedListTypes": [
-        "skill"
-      ],
+      "allowedListTypes": ["skill"],
       "newItemName": "New Skill",
       "newItemUnidentifiedName": "New Skill",
       "stackDuplicates": false,
@@ -2289,9 +2213,7 @@
       "showAddButton": false,
       "showDeleteButton": true,
       "addButtonText": "Add Upgrade",
-      "allowedListTypes": [
-        "items"
-      ],
+      "allowedListTypes": ["items"],
       "newItemName": "",
       "newItemUnidentifiedName": "",
       "stackDuplicates": true,
@@ -2806,17 +2728,17 @@
         {
           "percentage": 70,
           "color": "#dbff00",
-          "label": "Lightly Wounded "
+          "label": "Lightly Wounded"
         },
         {
           "percentage": 90,
           "color": "#87c91b",
-          "label": "Lightly Wounded "
+          "label": "Lightly Wounded"
         },
         {
           "percentage": 99,
           "color": "#1bc91b",
-          "label": "Lightly Wounded "
+          "label": "Lightly Wounded"
         },
         {
           "percentage": 100,
