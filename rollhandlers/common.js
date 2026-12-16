@@ -1861,6 +1861,15 @@ function getEffectsAndModifiersForToken(
   return results;
 }
 
+// True when the roll spent the Luck queued in data.nextRoll: the "Luck Used"
+// modifier is on the roll and the player left it ticked in the roll prompt.
+// An unticked Luck row adds nothing to the roll, so the Luck stays queued.
+function wasLuckUsed(modifiers) {
+  return (modifiers || []).some(
+    (m) => m?.name === "Luck Used" && m?.active === true,
+  );
+}
+
 // Updates all attributes on a record related to the valuesToSet and highestPenalty
 function updateAttributesOnRecord(record, valuesToSet, highestPenalty) {
   // Get all STAT modifiers and update stats as needed

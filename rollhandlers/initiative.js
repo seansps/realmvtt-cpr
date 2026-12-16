@@ -19,10 +19,8 @@ let rollRecordType =
 const fumbleRecovery = metadata?.fumbleRecovery || false;
 
 // If we used luck, we need to remove it from the token that rolled
-let usedLuck = false;
-if (modifiers.find((m) => m.name === "Luck Used")) {
-  usedLuck = true;
-}
+// Only when the Luck row was left ticked in the roll prompt
+const usedLuck = wasLuckUsed(modifiers);
 if (usedLuck && record !== undefined && record !== null) {
   api.setValues({
     [`data.nextRoll`]: 0,
